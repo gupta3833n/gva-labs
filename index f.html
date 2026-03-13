@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GVA Labs — AI Tools That Solve Real Problems</title>
+<meta name="description" content="AI-powered tools across tax, business, civic tech & beyond. Built by practitioners, not just engineers.">
+<meta property="og:title" content="GVA Labs — AI Tools That Solve Real Problems">
+<meta property="og:description" content="17+ AI tools across tax compliance, business automation, civic tech, and community platforms. Request access or build with us.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --white:#FFF;--bg:#F7F8FC;--card:#FFF;
+  --text:#1A1D2E;--text2:#4A4E69;--text3:#7C8098;--border:#E2E5F0;
+  --indigo:#4F46E5;--indigo-l:#EEF2FF;--indigo-m:#C7D2FE;
+  --emerald:#059669;--emerald-l:#ECFDF5;
+  --amber:#D97706;--amber-l:#FFFBEB;
+  --rose:#E11D48;--rose-l:#FFF1F2;
+  --sky:#0284C7;--sky-l:#F0F9FF;
+  --violet:#7C3AED;--violet-l:#F5F3FF;
+  --orange:#EA580C;--orange-l:#FFF7ED;
+  --teal:#0D9488;--teal-l:#F0FDFA;
+  --pink:#DB2777;--pink-l:#FDF2F8;
+  --lime:#65A30D;--lime-l:#F7FEE7;
+  --cyan:#0891B2;--cyan-l:#ECFEFF;
+}
+body{background:var(--bg);font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(247,248,252,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:14px 0}
+.nav-in{display:flex;justify-content:space-between;align-items:center}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo{width:36px;height:36px;background:linear-gradient(135deg,var(--indigo),var(--violet));border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px}
+.nav-t{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:var(--text)}
+.nav-s{font-size:10.5px;color:var(--text3);font-weight:500}
+.nav-r{display:flex;gap:8px;align-items:center}
+.nav-link{font-size:13px;font-weight:600;color:var(--text2);text-decoration:none;padding:7px 14px;border-radius:8px;transition:.2s}
+.nav-link:hover{background:var(--indigo-l);color:var(--indigo)}
+.nav-cta{background:var(--indigo)!important;color:#fff!important;padding:7px 18px!important;border-radius:8px!important}
+.nav-cta:hover{background:#4338CA!important}
+
+/* HERO */
+.hero{padding:72px 0 64px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:700px;height:450px;background:radial-gradient(ellipse,rgba(79,70,229,.08),rgba(124,58,237,.03) 50%,transparent 70%);pointer-events:none}
+.h-badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--indigo-m);border-radius:100px;padding:5px 16px 5px 8px;font-size:12.5px;font-weight:600;color:var(--indigo);margin-bottom:22px}
+.h-dot{width:7px;height:7px;background:var(--emerald);border-radius:50%;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:50px;font-weight:800;line-height:1.1;letter-spacing:-1.5px;margin-bottom:18px}
+.hero h1 .gr{background:linear-gradient(135deg,var(--indigo),var(--violet) 50%,var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.h-desc{font-size:18px;color:var(--text2);max-width:620px;margin:0 auto 32px;font-weight:400;line-height:1.7}
+.h-chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.h-chip{display:flex;align-items:center;gap:6px;padding:7px 15px;background:var(--white);border:1px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+
+/* SECTION */
+.sec{padding:56px 0}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:4px 13px;border-radius:6px;margin-bottom:10px}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;letter-spacing:-.5px}
+.sec-sub{font-size:15px;color:var(--text3);margin-top:6px}
+
+/* CATEGORY COLORS */
+.cat-tax .sec-tag{background:var(--indigo-l);color:var(--indigo)}
+.cat-biz .sec-tag{background:var(--emerald-l);color:var(--emerald)}
+.cat-civic .sec-tag{background:var(--rose-l);color:var(--rose)}
+.cat-comm .sec-tag{background:var(--violet-l);color:var(--violet)}
+
+/* PRODUCT GRID */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+/* PRODUCT CARD */
+.pc{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.pc:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(79,70,229,.08);border-color:transparent}
+.pc-bar{height:3.5px}
+.pc-body{padding:22px 22px 18px;flex:1;display:flex;flex-direction:column}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.pc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.badge{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:16px;font-weight:500;white-space:nowrap}
+.b-built{background:var(--emerald-l);color:var(--emerald)}
+.b-spec{background:var(--amber-l);color:var(--amber)}
+.b-live{background:var(--indigo-l);color:var(--indigo)}
+.b-proto{background:var(--violet-l);color:var(--violet)}
+.b-arch{background:var(--sky-l);color:var(--sky)}
+.b-idea{background:var(--orange-l);color:var(--orange)}
+.pc-name{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:2px}
+.pc-line{font-size:12px;color:var(--text3);font-weight:500;margin-bottom:10px}
+.pc-desc{font-size:13.5px;color:var(--text2);line-height:1.6;margin-bottom:auto}
+
+/* EXPANDABLE DETAILS */
+.pc-details{max-height:0;overflow:hidden;transition:max-height .4s ease;margin-top:0}
+.pc-details.open{max-height:400px;margin-top:14px}
+.pc-details-inner{padding:14px;background:var(--bg);border-radius:10px;font-size:12.5px;color:var(--text2);line-height:1.65}
+.pc-details-inner strong{color:var(--text);font-weight:600}
+
+/* CARD ACTIONS */
+.pc-acts{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.pc-btn{font-size:12px;font-weight:600;padding:7px 14px;border-radius:8px;border:none;cursor:pointer;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;gap:4px;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-p{background:var(--indigo);color:#fff}
+.btn-p:hover{background:#4338CA}
+.btn-o{background:transparent;color:var(--indigo);border:1.5px solid var(--indigo-m)}
+.btn-o:hover{background:var(--indigo-l)}
+.btn-g{background:var(--emerald);color:#fff}
+.btn-g:hover{background:#047857}
+
+/* CUSTOM BUILD BANNER */
+.cta-ban{background:linear-gradient(135deg,var(--indigo),var(--violet) 60%,var(--rose));border-radius:18px;padding:48px 40px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.cta-ban::before{content:'';position:absolute;top:-50%;right:-15%;width:350px;height:350px;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 60%)}
+.cta-ban h2{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin-bottom:10px;position:relative}
+.cta-ban p{font-size:16px;opacity:.9;margin-bottom:24px;max-width:520px;margin-left:auto;margin-right:auto;position:relative}
+.cta-wb{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:#fff;color:var(--indigo);border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;transition:.2s;position:relative}
+.cta-wb:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+
+/* FOOTER */
+.foot{padding:40px 0 32px;text-align:center;border-top:1px solid var(--border)}
+.foot-n{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:3px}
+.foot-s{font-size:12px;color:var(--text3);margin-bottom:14px}
+.foot-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.foot-tag{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 11px;background:var(--white);border:1px solid var(--border);border-radius:18px;color:var(--text3)}
+.foot-c{font-size:11px;color:var(--text3)}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(26,29,46,.5);backdrop-filter:blur(5px);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex}
+.modal-box{background:var(--white);border-radius:18px;padding:36px;max-width:440px;width:100%;position:relative;animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-x{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:8px;border:none;background:var(--bg);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text3)}
+.modal-x:hover{background:var(--border)}
+.modal-box h3{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;margin-bottom:4px}
+.modal-sub{font-size:13px;color:var(--text3);margin-bottom:22px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:5px}
+.fg input,.fg select,.fg textarea{width:100%;padding:9px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:13.5px;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);outline:none;transition:border .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--indigo)}
+.fg textarea{resize:vertical;min-height:68px}
+.fg select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237C8098' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.form-btn{width:100%;padding:11px;background:var(--indigo);color:#fff;border:none;border-radius:9px;font-size:13.5px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.2s;margin-top:4px}
+.form-btn:hover{background:#4338CA}
+.form-btn:disabled{opacity:.6;cursor:wait}
+.form-ok{display:none;text-align:center;padding:16px 0}
+.form-ok .ok-icon{width:52px;height:52px;background:var(--emerald-l);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px}
+.form-ok h4{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;margin-bottom:5px}
+.form-ok p{font-size:13px;color:var(--text3)}
+
+/* ANIMS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.anim{opacity:0;transform:translateY(16px);transition:all .45s cubic-bezier(.23,1,.32,1)}
+.anim.show{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){
+  .hero h1{font-size:34px}
+  .pgrid{grid-template-columns:1fr}
+  .w{padding:0 16px}
+  .cta-ban{padding:36px 20px}
+  .nav-r .nav-link:not(.nav-cta){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+<div class="w nav-in">
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">GV</div>
+    <div><div class="nav-t">GVA Labs</div><div class="nav-s">AI Tools for Real Problems</div></div>
+  </a>
+  <div class="nav-r">
+    <a href="#tax" class="nav-link">Tax & Compliance</a>
+    <a href="#biz" class="nav-link">Business</a>
+    <a href="#civic" class="nav-link">Civic Tech</a>
+    <a href="#community" class="nav-link">Community</a>
+    <a href="#" class="nav-link nav-cta" onclick="event.preventDefault();openForm('Custom / Tell Us What You Need')">Build With Us</a>
+  </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="w">
+  <div class="h-badge"><span class="h-dot"></span> 17+ Tools · Actively Building</div>
+  <h1>AI Tools That <span class="gr">Solve Real Problems</span></h1>
+  <p class="h-desc">From tax compliance to civic infrastructure — built by practitioners who understand the domain, not just the code. Request access to any tool, or tell us what you need built.</p>
+  <div class="h-chips">
+    <div class="h-chip">⚖️ Tax & Compliance</div>
+    <div class="h-chip">🏢 Business Automation</div>
+    <div class="h-chip">🏛️ Civic Technology</div>
+    <div class="h-chip">🤝 Community Platforms</div>
+    <div class="h-chip">🔧 Custom AI Solutions</div>
+  </div>
+</div>
+</section>
+
+<!-- ===== TAX & COMPLIANCE ===== -->
+<section class="sec cat-tax" id="tax">
+<div class="w">
+  <div class="sec-head">
+    <div class="sec-tag">Tax & Compliance AI</div>
+    <div class="sec-title">Practitioner-Grade Intelligence</div>
+    <div class="sec-sub">Every output is defensible, cited, and built by a practicing CA with 9+ years in litigation</div>
+  </div>
+  <div class="pgrid">
+
+    <!-- TaxCounsel AI -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--indigo),var(--violet))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--indigo-l)">⚖️</div>
+          <span class="badge b-built">Built</span>
+        </div>
+        <div class="pc-name">TaxCounsel AI</div>
+        <div class="pc-line">AI-powered tax research & advisory</div>
+        <div class="pc-desc">Ask complex tax questions → get practitioner-grade opinions with cited legislation, case law, CBIC circulars & tribunal orders. Hybrid RAG with zero hallucinations.</div>
+        <div class="pc-details" id="d-taxcounsel">
+          <div class="pc-details-inner">
+            <strong>Tech:</strong> Streamlit · Claude API · ChromaDB · Hybrid RAG (Vector + BM25)<br>
+            <strong>Coverage:</strong> GST, Income Tax, Corporate Law, FEMA<br>
+            <strong>Output:</strong> Cited opinions with section references, case law, and reasoning chains<br>
+            <strong>Deployment:</strong> Local-first (data privacy), cloud option available
+          </div>
+        </div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('TaxCounsel AI')">Request Demo →</button>
+          <button class="pc-btn btn-o" onclick="toggleDetails('d-taxcounsel')">Learn More ↓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ReplyKraft -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--emerald),var(--teal))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--emerald-l)">📝</div>
+          <span class="badge b-spec">Spec Ready</span>
+        </div>
+        <div class="pc-name">ReplyKraft</div>
+        <div class="pc-line">GST notice reply drafting on autopilot</div>
+        <div class="pc-desc">Upload a GST notice → get a legally sound draft reply with relevant sections, case law citations & proper legal arguments. Self-hosted or cloud.</div>
+        <div class="pc-details" id="d-replykraft">
+          <div class="pc-details-inner">
+            <strong>Editions:</strong> ReplyKraft Secure (self-hosted + Ollama) · ReplyKraft AI (cloud SaaS + Anthropic API)<br>
+            <strong>Engine:</strong> Authority-level reply engine with jurisdiction-aware citation<br>
+            <strong>Spec:</strong> 824+ paragraphs complete with addendum<br>
+            <strong>Status:</strong> Build starting — request early access
+          </div>
+        </div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('ReplyKraft')">Early Access →</button>
+          <button class="pc-btn btn-o" onclick="toggleDetails('d-replykraft')">Learn More ↓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BizDocIntel -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--amber),var(--orange))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--amber-l)">📊</div>
+          <span class="badge b-built">Built & Tested</span>
+        </div>
+        <div class="pc-name">BizDocIntel</div>
+        <div class="pc-line">CMA reports in minutes, not days</div>
+        <div class="pc-desc">Automated CMA report generation with bank statement parsing & financial analysis. 72 integration tests passing. Bank-ready output.</div>
+        <div class="pc-details" id="d-bizdocintel">
+          <div class="pc-details-inner">
+            <strong>Tech:</strong> FastAPI · PostgreSQL · 42 modules · 6,670 lines of code<br>
+            <strong>Banks:</strong> SBI, HDFC, ICICI, PNB, BOB, Kotak, Axis, Canara, Union, IndusInd<br>
+            <strong>Output:</strong> DOCX + PDF, multi-audience formats (banks/VCs/government)<br>
+            <strong>Pipeline:</strong> SmartDPR → MegaDPR → StartupValuer → SubsidyReady modules planned
+          </div>
+        </div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('BizDocIntel')">Request Demo →</button>
+          <button class="pc-btn btn-o" onclick="toggleDetails('d-bizdocintel')">Learn More ↓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contract Tax Impact Analyzer -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--rose),var(--pink))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--rose-l)">📑</div>
+          <span class="badge b-arch">Architecture</span>
+        </div>
+        <div class="pc-name">Contract Tax Analyzer</div>
+        <div class="pc-line">Know your tax impact before you sign</div>
+        <div class="pc-desc">Upload any contract → get instant analysis of GST, TDS, stamp duty & compliance obligations. Know the real cost before you commit.</div>
+        <div class="pc-details" id="d-contract">
+          <div class="pc-details-inner">
+            <strong>Covers:</strong> GST implications, TDS applicability, stamp duty, RCM triggers<br>
+            <strong>Output:</strong> Tax impact summary with section references & actionable checklist<br>
+            <strong>Integration:</strong> Planned merge with ReplyKraft + TaxCounsel AI into unified platform
+          </div>
+        </div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('Contract Tax Analyzer')">Get Notified →</button>
+          <button class="pc-btn btn-o" onclick="toggleDetails('d-contract')">Learn More ↓</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ===== BUSINESS AUTOMATION ===== -->
+<section class="sec cat-biz" id="biz" style="background:var(--white)">
+<div class="w">
+  <div class="sec-head">
+    <div class="sec-tag">Business Automation</div>
+    <div class="sec-title">Automate What Shouldn't Be Manual</div>
+    <div class="sec-sub">From stock analysis to HR bots — tools that save hours every day</div>
+  </div>
+  <div class="pgrid">
+
+    <!-- Stock Market Analyzer -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--emerald),var(--lime))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--emerald-l)">📈</div>
+          <span class="badge b-proto">In Progress</span>
+        </div>
+        <div class="pc-name">Stock Market Analyzer</div>
+        <div class="pc-line">AI-driven market intelligence</div>
+        <div class="pc-desc">Fundamental & technical analysis powered by AI. Scan stocks, detect patterns, get actionable insights — built for Indian markets with NSE/BSE data.</div>
+        <div class="pc-details" id="d-stock">
+          <div class="pc-details-inner">
+            <strong>Features:</strong> Fundamental screening, technical pattern detection, sector analysis<br>
+            <strong>Data:</strong> NSE/BSE live feeds, historical data, financial statements<br>
+            <strong>Output:</strong> Investment thesis with risk assessment & peer comparison<br>
+            <strong>Disclaimer:</strong> Research tool only — not investment advice
+          </div>
+        </div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('Stock Market Analyzer')">Get Notified →</button>
+          <button class="pc-btn btn-o" onclick="toggleDetails('d-stock')">Learn More ↓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp HR Bot -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--teal),var(--cyan))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--teal-l)">💬</div>
+          <span class="badge b-proto">Prototype</span>
+        </div>
+        <div class="pc-name">WhatsApp HR Bot</div>
+        <div class="pc-line">Attendance, leave & payroll via WhatsApp</div>
+        <div class="pc-desc">Employees mark attendance, apply for leave, get salary slips — all through WhatsApp. Zero app downloads. Works for any business size.</div>
+        <div class="pc-details" id="d-hrbot">
+          <div class="pc-details-inner">
+            <strong>Features:</strong> One-tap attendance, leave management, auto-reminders, daily reports<br>
+            <strong>Admin:</strong> Web dashboard for company config, employee management, payroll export<br>
+            <strong>Model:</strong> SaaS subscription · Starter / Pro / Enterprise tiers
+          </div>
+        </div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('WhatsApp HR Bot')">Try It →</button>
+          <button class="pc-btn btn-o" onclick="toggleDetails('d-hrbot')">Learn More ↓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp Omnichannel Hub -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--sky),var(--indigo))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--sky-l)">🔗</div>
+          <span class="badge b-built">Built</span>
+        </div>
+        <div class="pc-name">WhatsApp Omnichannel Hub</div>
+        <div class="pc-line">Manage all WhatsApp conversations from Chrome</div>
+        <div class="pc-desc">Chrome extension for multi-team WhatsApp management. Assign conversations, track response times, export chats — without switching tabs.</div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('WhatsApp Omnichannel Hub')">Request Access →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Know Thyself -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--violet),var(--pink))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--violet-l)">👥</div>
+          <span class="badge b-live">Live</span>
+        </div>
+        <div class="pc-name">Know Thyself</div>
+        <div class="pc-line">Personality-based job matching platform</div>
+        <div class="pc-desc">Stop mismatched hires. Matches candidates & employers based on personality compatibility & work culture fit. 40% better retention, 3x faster hiring.</div>
+        <div class="pc-details" id="d-knowthyself">
+          <div class="pc-details-inner">
+            <strong>How it works:</strong> Candidates take a personality assessment → AI matches them with companies whose culture aligns with their working style<br>
+            <strong>For Employers:</strong> Define your team culture → get candidates who actually fit, not just skill-match<br>
+            <strong>Result:</strong> 40% better retention · 3x faster hiring · 100% honest matching
+          </div>
+        </div>
+        <div class="pc-acts">
+          <a href="https://newjobs25.netlify.app/" target="_blank" class="pc-btn btn-p">Try It Live →</a>
+          <button class="pc-btn btn-o" onclick="toggleDetails('d-knowthyself')">Learn More ↓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CA Practice AI Assistants -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--orange),var(--amber))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--orange-l)">🤖</div>
+          <span class="badge b-live">Live</span>
+        </div>
+        <div class="pc-name">Global CA Assistant</div>
+        <div class="pc-line">AI-powered chartered accountancy advisor</div>
+        <div class="pc-desc">Domain-specific AI assistant for tax advisory, compliance checking, notice analysis & document drafting. Built on ChatGPT with deep CA domain knowledge. Try it now.</div>
+        <div class="pc-acts">
+          <a href="https://chatgpt.com/g/g-677d1f68c3d48191b22e220555415ae2-helpful-global-ca-assistant" target="_blank" class="pc-btn btn-p">Try It Live →</a>
+          <button class="pc-btn btn-o" onclick="openForm('Global CA Assistant')">Request Custom GPT →</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ===== CIVIC TECH ===== -->
+<section class="sec cat-civic" id="civic">
+<div class="w">
+  <div class="sec-head">
+    <div class="sec-tag">Civic Technology</div>
+    <div class="sec-title">Technology as Seva</div>
+    <div class="sec-sub">Free, open tools built to solve problems that shouldn't need a budget to fix</div>
+  </div>
+  <div class="pgrid">
+
+    <!-- Ambulance Aggregator -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--rose),var(--orange))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--rose-l)">🚑</div>
+          <span class="badge b-arch">Architecture</span>
+        </div>
+        <div class="pc-name">Ambulance Aggregator</div>
+        <div class="pc-line">Free emergency rides from charitable orgs</div>
+        <div class="pc-desc">Aggregates charitable ambulance operators on one platform. Users request free rides, operators respond. Pay-as-you-wish model. Zero profit. Pure seva.</div>
+        <div class="pc-details" id="d-ambulance">
+          <div class="pc-details-inner">
+            <strong>Model:</strong> 100% free · Charitable operators only · Community-verified trust scores<br>
+            <strong>Coverage:</strong> Starting Delhi NCR → Pan-India via volunteer city ambassadors<br>
+            <strong>Verification:</strong> NGO Darpan + 80G check · Community ratings · WhatsApp video verification<br>
+            <strong>Tech:</strong> WhatsApp-first UX · GPS tracking · Auto-fallback to 102 govt service
+          </div>
+        </div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-g" onclick="openForm('Ambulance Aggregator')">Volunteer / Partner →</button>
+          <button class="pc-btn btn-o" onclick="toggleDetails('d-ambulance')">Learn More ↓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Govt Opportunity Scraper -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--sky),var(--teal))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--sky-l)">🏛️</div>
+          <span class="badge b-arch">Architecture</span>
+        </div>
+        <div class="pc-name">GovOpp Scout</div>
+        <div class="pc-line">Government opportunities matched to your niche</div>
+        <div class="pc-desc">Scrapes tenders, subsidies, grants & schemes from government websites → filters and delivers only what matches YOUR industry and eligibility.</div>
+        <div class="pc-details" id="d-govopp">
+          <div class="pc-details-inner">
+            <strong>Sources:</strong> GeM, CPPP, state portals, MSME schemes, startup India, DPIIT<br>
+            <strong>Delivery:</strong> Daily digest via WhatsApp/email, filtered by your NIC code & location<br>
+            <strong>AI Layer:</strong> Eligibility matching, deadline alerts, application document checklist
+          </div>
+        </div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('GovOpp Scout')">Get Notified →</button>
+          <button class="pc-btn btn-o" onclick="toggleDetails('d-govopp')">Learn More ↓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JanSaathi -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--amber),var(--lime))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--amber-l)">📱</div>
+          <span class="badge b-idea">Concept</span>
+        </div>
+        <div class="pc-name">JanSaathi</div>
+        <div class="pc-line">Your document companion on WhatsApp</div>
+        <div class="pc-desc">Citizens send government document images on WhatsApp → AI explains what the document says, what action is needed, and deadlines — in simple Hindi/English.</div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('JanSaathi')">Get Notified →</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ===== COMMUNITY & KNOWLEDGE ===== -->
+<section class="sec cat-comm" id="community" style="background:var(--white)">
+<div class="w">
+  <div class="sec-head">
+    <div class="sec-tag">Community & Knowledge Platforms</div>
+    <div class="sec-title">Connecting People & Wisdom</div>
+    <div class="sec-sub">Networks, directories & knowledge platforms that bring people together</div>
+  </div>
+  <div class="pgrid">
+
+    <!-- ProNexus -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--violet),var(--indigo))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--violet-l)">🌐</div>
+          <span class="badge b-built">Built</span>
+        </div>
+        <div class="pc-name">ProNexus</div>
+        <div class="pc-line">Global professional network for builders</div>
+        <div class="pc-desc">Curated community for professionals across 50+ countries who share opportunities, forge partnerships & grow together. Application-only. Quality over quantity.</div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('ProNexus')">Apply to Join →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ExpoMitra -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--orange),var(--amber))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--orange-l)">🎪</div>
+          <span class="badge b-proto">Prototype</span>
+        </div>
+        <div class="pc-name">ExpoMitra</div>
+        <div class="pc-line">Smart expo directory on WhatsApp</div>
+        <div class="pc-desc">WhatsApp chatbot for trade expos — visitors find exhibitors by keyword, save digital catalogs, get booth navigation. Kills paper pamphlets forever.</div>
+        <div class="pc-details" id="d-expomitra">
+          <div class="pc-details-inner">
+            <strong>For Organizers:</strong> Digital layer for your expo at zero cost<br>
+            <strong>For Visitors:</strong> WhatsApp-based exhibitor search, save catalogs, get offers<br>
+            <strong>For Exhibitors:</strong> Digital catalog, lead capture, post-expo analytics<br>
+            <strong>Revenue:</strong> Exhibitor upgrades, lead analytics, captive portal ads
+          </div>
+        </div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('ExpoMitra')">For Organizers →</button>
+          <button class="pc-btn btn-o" onclick="toggleDetails('d-expomitra')">Learn More ↓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vedic Astrology Platform -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--amber),var(--rose))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--amber-l)">🔮</div>
+          <span class="badge b-proto">Prototype</span>
+        </div>
+        <div class="pc-name">Vedic Kundli Platform</div>
+        <div class="pc-line">Accurate Vedic astrology with AI analysis</div>
+        <div class="pc-desc">Full birth chart (D1, D9, D10, D3), Ashtakoot matching with dosha cancellation rules, career/marriage/life purpose analysis — beyond what free tools offer.</div>
+        <div class="pc-details" id="d-vedic">
+          <div class="pc-details-inner">
+            <strong>Charts:</strong> Rashi (D1), Navamsa (D9), Dasamsa (D10), Drekkana (D3)<br>
+            <strong>Matching:</strong> Full Ashtakoot Milan with Nadi/Bhakoot dosha cancellation exceptions<br>
+            <strong>Analysis:</strong> AI-interpreted personality, career guidance, relationship compatibility<br>
+            <strong>Export:</strong> PDF reports with detailed interpretations
+          </div>
+        </div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('Vedic Kundli Platform')">Try It →</button>
+          <button class="pc-btn btn-o" onclick="toggleDetails('d-vedic')">Learn More ↓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VidyaSaar -->
+    <div class="pc anim">
+      <div class="pc-bar" style="background:linear-gradient(90deg,var(--lime),var(--teal))"></div>
+      <div class="pc-body">
+        <div class="pc-top">
+          <div class="pc-icon" style="background:var(--lime-l)">📚</div>
+          <span class="badge b-idea">Concept</span>
+        </div>
+        <div class="pc-name">VidyaSaar</div>
+        <div class="pc-line">Dharmic wisdom, summarized for modern life</div>
+        <div class="pc-desc">Vedic & Puranic texts distilled into accessible summaries. Ancient wisdom made practical — understanding the Gita, Upanishads & more without Sanskrit barriers.</div>
+        <div class="pc-acts">
+          <button class="pc-btn btn-p" onclick="openForm('VidyaSaar')">Get Notified →</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ===== CUSTOM BUILD CTA ===== -->
+<section class="sec" id="custom">
+<div class="w">
+  <div class="cta-ban anim">
+    <h2>Don't See What You Need?</h2>
+    <p>Tell us the problem. If it can be solved with AI + domain expertise, we'll scope it, spec it, and build it. From tax tools to WhatsApp bots to civic platforms — no domain is off limits.</p>
+    <a href="#" class="cta-wb" onclick="event.preventDefault();openForm('Custom / Tell Us What You Need')">Tell Us What You Need ✦</a>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+<div class="w">
+  <div class="foot-n">GVA Labs</div>
+  <div class="foot-s">AI Tools That Solve Real Problems · Across Domains, Across Borders</div>
+  <div class="foot-tags">
+    <span class="foot-tag">Tax & Compliance</span>
+    <span class="foot-tag">Business Automation</span>
+    <span class="foot-tag">Civic Technology</span>
+    <span class="foot-tag">Community Platforms</span>
+    <span class="foot-tag">17+ AI Tools</span>
+  </div>
+  <div class="foot-c" style="margin-top:12px;font-size:13px;color:var(--text2)">🇮🇳 Curated with love from India</div>
+  <div class="foot-c" style="margin-top:6px">© 2026 GVA Labs. Built with conviction, not just code.</div>
+</div>
+</footer>
+
+<!-- REQUEST FORM MODAL -->
+<div class="modal-bg" id="modal">
+<div class="modal-box">
+  <button class="modal-x" onclick="closeForm()">✕</button>
+  <div id="m-form">
+    <h3>Request Access</h3>
+    <p class="modal-sub" id="m-sub">Leave your details — we'll connect within 24 hours.</p>
+    <div class="fg">
+      <label>Your Name *</label>
+      <input type="text" id="f-name" placeholder="Full name">
+    </div>
+    <div class="fg">
+      <label>Phone or Email *</label>
+      <input type="text" id="f-contact" placeholder="+91 98735... or you@email.com">
+    </div>
+    <div class="fg">
+      <label>Product</label>
+      <select id="f-product">
+        <option value="">— Select a product —</option>
+        <option>TaxCounsel AI</option>
+        <option>ReplyKraft</option>
+        <option>BizDocIntel</option>
+        <option>Contract Tax Analyzer</option>
+        <option>Stock Market Analyzer</option>
+        <option>WhatsApp HR Bot</option>
+        <option>WhatsApp Omnichannel Hub</option>
+        <option>Know Thyself (Job Matching)</option>
+        <option>Global CA Assistant</option>
+        <option>Ambulance Aggregator</option>
+        <option>GovOpp Scout</option>
+        <option>JanSaathi</option>
+        <option>ProNexus</option>
+        <option>ExpoMitra</option>
+        <option>Vedic Kundli Platform</option>
+        <option>VidyaSaar</option>
+        <option>Custom / Tell Us What You Need</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>What problem are you trying to solve? <span style="color:var(--text3);font-weight:400">(optional)</span></label>
+      <textarea id="f-usecase" placeholder="Brief description of your use case..."></textarea>
+    </div>
+    <button class="form-btn" id="f-btn" onclick="submitForm()">Submit Request →</button>
+  </div>
+  <div class="form-ok" id="m-ok">
+    <div class="ok-icon">✓</div>
+    <h4>Request Received!</h4>
+    <p>We'll review and reach out within 24 hours. Thank you for your interest.</p>
+  </div>
+</div>
+</div>
+
+<script>
+// ============================================
+// PASTE YOUR APPS SCRIPT URL BELOW
+// ============================================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxff2ybJM78687nM6AxTkH1QsbTjgw7v2mdUZwW1xYZLzTKhTm_xwNanIfpWGV7GX1L/exec";
+// ============================================
+
+// Scroll animations
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('show'),i*60)})
+},{threshold:.08});
+document.querySelectorAll('.anim').forEach(el=>obs.observe(el));
+
+// Toggle Learn More
+function toggleDetails(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+  const btn=el.parentElement.querySelector('.btn-o');
+  if(el.classList.contains('open')){btn.textContent='Show Less ↑'}
+  else{btn.textContent='Learn More ↓'}
+}
+
+// Modal Form
+function openForm(product){
+  const m=document.getElementById('modal');
+  m.classList.add('open');
+  document.getElementById('m-form').style.display='block';
+  document.getElementById('m-ok').style.display='none';
+  document.getElementById('f-product').value=product||'';
+  document.getElementById('m-sub').textContent=product&&product!=='Custom / Tell Us What You Need'
+    ?'Interested in '+product+'? Leave your details — we\'ll connect within 24 hours.'
+    :'Tell us what you need and we\'ll get back within 24 hours.';
+  document.body.style.overflow='hidden';
+}
+
+function closeForm(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.getElementById('modal').addEventListener('click',function(e){
+  if(e.target===this)closeForm();
+});
+
+async function submitForm(){
+  const name=document.getElementById('f-name').value.trim();
+  const contact=document.getElementById('f-contact').value.trim();
+  const product=document.getElementById('f-product').value;
+  
+  if(!name||!contact){alert('Please fill in your name and contact.');return}
+  
+  const btn=document.getElementById('f-btn');
+  btn.disabled=true;btn.textContent='Submitting...';
+  
+  const payload={
+    name:name,
+    contact:contact,
+    product:product,
+    useCase:document.getElementById('f-usecase').value.trim(),
+    source:'GVA Labs Website'
+  };
+  
+  try{
+    await fetch(SCRIPT_URL,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+    document.getElementById('m-form').style.display='none';
+    document.getElementById('m-ok').style.display='block';
+    setTimeout(closeForm,3500);
+  } catch(err){
+    console.error(err);
+    alert('Something went wrong. Please try again.');
+  }
+  btn.disabled=false;btn.textContent='Submit Request →';
+}
+</script>
+
+</body>
+</html>
